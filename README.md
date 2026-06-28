@@ -1,108 +1,111 @@
-# Portafolio Módulo 5 - Clima de la Región de Aysén
+# App de Clima Región de Aysén - Módulo 6
 
-Aplicación web desarrollada como portafolio del Módulo 5 del programa Front-End Trainee.
+Aplicación desarrollada como portafolio del Módulo 6 del programa Front-End Trainee.
 
-El proyecto corresponde a una evolución del portafolio del Módulo 4, incorporando Programación Orientada a Objetos, características modernas de JavaScript ES6+, consumo de datos mediante programación asíncrona y actualización dinámica del DOM.
+Este proyecto corresponde a la evolución de la App de Clima hacia una aplicación de una sola página (SPA), desarrollada con Vue.js. Durante el módulo se incorporaron conceptos fundamentales como componentes, templates, directivas, enlace de datos, manejo de eventos y navegación entre vistas.
+
+---
 
 ## Descripción de la aplicación
 
 La aplicación permite consultar el clima de distintas localidades de la Región de Aysén.
 
-En la página principal se muestra un listado de lugares con clima actual, temperatura y estado del tiempo.  
-Al ingresar al detalle de una localidad, se visualiza:
+El usuario puede:
+
+- Visualizar el listado de localidades.
+- Buscar una localidad mediante un filtro.
+- Cambiar la unidad de temperatura entre °C y °F.
+- Consultar el detalle de una localidad.
+- Revisar el pronóstico semanal.
+- Visualizar estadísticas del clima.
+- Consultar alertas climáticas.
+
+---
+
+## Vistas principales
+
+### Inicio
+
+Muestra el listado de localidades disponibles junto con su temperatura actual y estado del clima.
+
+### Detalle
+
+Presenta la información ampliada de la localidad seleccionada, incluyendo:
 
 - Clima actual.
 - Pronóstico semanal.
-- Estadísticas de la semana.
-- Alertas de clima.
+- Estadísticas.
+- Alertas.
+- Botón para volver al inicio.
+
+---
+
+## Rutas utilizadas
+
+La aplicación utiliza Vue Router para gestionar la navegación entre las distintas vistas.
+
+Rutas principales:
+
+- `/` → Inicio
+- `/detalle/:id` → Detalle de la localidad
+
+---
 
 ## Tecnologías utilizadas
 
 - HTML5
 - CSS3
-- Bootstrap
 - JavaScript ES6+
-- Programación Orientada a Objetos
-- Async / Await
-- Promesas
-- Manipulación del DOM
+- Vue.js
+- Vue Router
 
-## Estructura de clases
+---
 
-El proyecto utiliza dos clases principales:
+## Funcionalidades implementadas
 
-### WeatherApiClient
+- Componentes Vue.
+- Templates.
+- Interpolación de datos (`{{ }}`).
+- Directiva `v-for`.
+- Directiva `v-if`.
+- Enlace bidireccional mediante `v-model`.
+- Eventos con `@click`.
+- Navegación entre vistas.
+- Búsqueda dinámica.
+- Conversión de temperatura entre °C y °F.
 
-Esta clase simula el consumo de una API de clima utilizando una promesa y `setTimeout`.
-
-Su responsabilidad es entregar datos de clima para cada ciudad, incluyendo:
-
-- Nombre de la ciudad.
-- Temperatura actual.
-- Estado del clima.
-- Ícono asociado.
-- Pronóstico semanal.
-
-### WeatherApp
-
-Esta clase organiza la lógica principal de la aplicación.
-
-Sus responsabilidades son:
-
-- Gestionar la lista de localidades.
-- Cargar los datos del clima.
-- Renderizar las tarjetas del Home.
-- Renderizar el detalle de cada ciudad.
-- Calcular estadísticas semanales.
-- Generar alertas de clima.
-
-## API utilizada
-
-En esta versión se utiliza una API simulada mediante JavaScript, con una estructura similar a una respuesta real de clima.
-
-La clase `WeatherApiClient` utiliza programación asíncrona para simular una petición externa y devolver datos climáticos mediante una promesa.
-
-Esto permite demostrar el uso de:
-
-- `async`
-- `await`
-- `Promise`
-- manejo de datos en formato de objetos y arreglos
-
-## Estadísticas semanales
-
-Las estadísticas se calculan a partir del pronóstico semanal generado para cada localidad.
-
-Se obtiene:
-
-- Temperatura mínima.
-- Temperatura máxima.
-- Temperatura promedio.
-- Cantidad de días soleados.
-- Cantidad de días lluviosos.
-- Cantidad de días nublados.
-
-## Alertas de clima
-
-La aplicación genera alertas simples según los datos calculados:
-
-- Alerta de calor si el promedio semanal supera los 10°C.
-- Semana lluviosa si existen 3 o más días de lluvia.
-- Alerta de frío si la temperatura mínima es igual o menor a 1°C.
-- Sin alertas importantes cuando no se cumplen las condiciones anteriores.
+---
 
 ## Cómo ejecutar el proyecto
 
-1. Descargar o clonar el repositorio.
+1. Clonar o descargar el repositorio.
 2. Abrir la carpeta del proyecto.
-3. Ejecutar el archivo `index.html` en el navegador.
-4. Seleccionar una localidad y revisar su detalle.
+3. Instalar las dependencias:
+
+```bash
+npm install
+```
+
+4. Ejecutar el servidor de desarrollo:
+
+```bash
+npm run dev
+```
+
+5. Abrir la dirección indicada por Vite en el navegador.
+
+---
 
 ## Repositorio
 
-Enlace al repositorio público de GitHub:
-https://github.com/IngridSol/weather-frontend-m5
+https://github.com/IngridSol/weather-frontend-m6
+
+---
 
 ## Autora
 
-Desarrollado por Ingrid Pustela - 2026
+**Ingrid Pustela**
+
+Programa Front-End Trainee
+
+2026
