@@ -1,111 +1,93 @@
-# App de Clima Región de Aysén - Módulo 6
+# Weather App - Módulo 7
 
-Aplicación desarrollada como portafolio del Módulo 6 del programa Front-End Trainee.
+## Descripción
 
-Este proyecto corresponde a la evolución de la App de Clima hacia una aplicación de una sola página (SPA), desarrollada con Vue.js. Durante el módulo se incorporaron conceptos fundamentales como componentes, templates, directivas, enlace de datos, manejo de eventos y navegación entre vistas.
+Aplicación de clima desarrollada con Vue.js como continuación del proyecto del Módulo 6.
 
----
-
-## Descripción de la aplicación
-
-La aplicación permite consultar el clima de distintas localidades de la Región de Aysén.
-
-El usuario puede:
-
-- Visualizar el listado de localidades.
-- Buscar una localidad mediante un filtro.
-- Cambiar la unidad de temperatura entre °C y °F.
-- Consultar el detalle de una localidad.
-- Revisar el pronóstico semanal.
-- Visualizar estadísticas del clima.
-- Consultar alertas climáticas.
+En esta versión se incorporó un sistema de autenticación, manejo de estado global mediante Vuex y navegación con Vue Router.
 
 ---
 
-## Vistas principales
+## Funcionalidades
 
-### Inicio
-
-Muestra el listado de localidades disponibles junto con su temperatura actual y estado del clima.
-
-### Detalle
-
-Presenta la información ampliada de la localidad seleccionada, incluyendo:
-
-- Clima actual.
-- Pronóstico semanal.
-- Estadísticas.
-- Alertas.
-- Botón para volver al inicio.
+- Consulta del clima.
+- Inicio de sesión.
+- Cierre de sesión.
+- Gestión del usuario autenticado mediante Vuex.
+- Visualización de lugares favoritos.
+- Visualización de preferencias del usuario.
+- Protección de rutas mediante Vue Router.
 
 ---
 
-## Rutas utilizadas
+## Usuario de prueba
 
-La aplicación utiliza Vue Router para gestionar la navegación entre las distintas vistas.
+Correo:
 
-Rutas principales:
+ingrid@clima.com
 
-- `/` → Inicio
-- `/detalle/:id` → Detalle de la localidad
+Contraseña:
+
+1234
+
+---
+
+## Rutas del proyecto
+
+- `/` Página principal.
+- `/login` Inicio de sesión.
+- `/favoritos` Lugares favoritos.
+- `/preferencias` Preferencias del usuario.
 
 ---
 
 ## Tecnologías utilizadas
 
-- HTML5
-- CSS3
-- JavaScript ES6+
-- Vue.js
+- Vue 3
 - Vue Router
+- Vuex
+- Vite
+- JavaScript
+- HTML
+- CSS
 
 ---
 
-## Funcionalidades implementadas
+## Instalación
 
-- Componentes Vue.
-- Templates.
-- Interpolación de datos (`{{ }}`).
-- Directiva `v-for`.
-- Directiva `v-if`.
-- Enlace bidireccional mediante `v-model`.
-- Eventos con `@click`.
-- Navegación entre vistas.
-- Búsqueda dinámica.
-- Conversión de temperatura entre °C y °F.
-
----
-
-## Cómo ejecutar el proyecto
-
-1. Clonar o descargar el repositorio.
-2. Abrir la carpeta del proyecto.
-3. Instalar las dependencias:
+Instalar dependencias:
 
 ```bash
 npm install
 ```
 
-4. Ejecutar el servidor de desarrollo:
+Ejecutar el proyecto:
 
 ```bash
 npm run dev
 ```
 
-5. Abrir la dirección indicada por Vite en el navegador.
+Abrir en el navegador:
+
+```
+http://localhost:5173/
+```
 
 ---
 
 ## Repositorio
 
-https://github.com/IngridSol/weather-frontend-m6
+Enlace al repositorio de GitHub:
+
+*(Se agregará una vez publicado el proyecto.)*
 
 ---
 
-## Autora
+## Flujo de autenticación
 
-**Ingrid Pustela**
-
-Programa Front-End Trainee
-
-2026
+1. El usuario ingresa su correo y contraseña.
+2. Vuex valida las credenciales.
+3. Si son correctas, se almacena el usuario autenticado.
+4. Se muestra la página principal con el nombre del usuario.
+5. Se habilita el acceso a Favoritos y Preferencias.
+6. Al cerrar sesión, el usuario se elimina del estado global y las rutas protegidas vuelven a requerir autenticación.
